@@ -1,0 +1,305 @@
+/* Design idea: an engineering drawing sheet.
+   Paper background, ink-coloured lines and a "title block" at the top. */
+
+:root {
+  --paper: #f2f5f7;
+  --grid: #dbe3ea;
+  --ink: #12263a;
+  --muted: #4f6275;
+  --line: #12263a;
+  --accent: #0b7a75;
+  --focus: #b4551d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* faint graph-paper grid */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 0.75rem max(1.25rem, calc((100% - 960px) / 2 + 1.25rem));
+  background-color: var(--paper);
+  border-bottom: 2px solid var(--line);
+}
+
+.site-name {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header nav a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Layout ---------- */
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+/* ---------- Title block ---------- */
+
+.title-block {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  background-color: var(--paper);
+  border: 2px solid var(--line);
+}
+
+.cell {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.cell-name {
+  grid-column: 1;
+  grid-row: 1;
+  border-top: 0;
+  border-left: 0;
+}
+
+.title-block .cell:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+  border-top: 0;
+}
+
+.title-block .cell:nth-child(3) {
+  grid-column: 1;
+  border-left: 0;
+}
+
+.title-block .cell:nth-child(4) {
+  grid-column: 2;
+}
+
+.cell-wide {
+  grid-column: 1 / -1;
+  border-left: 0;
+}
+
+.label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.cell h1 {
+  margin: 0;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(3.5rem, 12vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.value {
+  margin: 0.15rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  margin-top: 3.5rem;
+}
+
+.section h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.4rem;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  border-bottom: 2px solid var(--line);
+}
+
+.section p {
+  max-width: 62ch;
+  margin: 0 0 1rem;
+}
+
+/* ---------- Skills ---------- */
+
+.skill-list {
+  margin: 0;
+}
+
+.skill-list > div {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-list dt {
+  font-weight: 600;
+}
+
+.skill-list dd {
+  margin: 0;
+}
+
+/* ---------- Projects ---------- */
+
+.project {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.project .stack {
+  margin: 0.1rem 0 0.6rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.project p {
+  max-width: 62ch;
+}
+
+.project a {
+  font-weight: 500;
+}
+
+/* ---------- Contact ---------- */
+
+.contact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list li {
+  padding: 0.4rem 0;
+}
+
+.contact-list a {
+  font-weight: 500;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  background-color: var(--paper);
+  border-top: 2px solid var(--line);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  .title-block {
+    grid-template-columns: 1fr;
+  }
+
+  .cell,
+  .cell-name,
+  .title-block .cell:nth-child(2),
+  .title-block .cell:nth-child(3),
+  .title-block .cell:nth-child(4),
+  .cell-wide {
+    grid-column: 1;
+    grid-row: auto;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .cell-name {
+    border-top: 0;
+  }
+
+  .skill-list > div {
+    grid-template-columns: 1fr;
+  }
+}
